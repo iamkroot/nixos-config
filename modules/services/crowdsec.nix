@@ -29,11 +29,13 @@
     settings.parsers.s02Enrich = [
       {
         name = "custom/private-whitelist";
-        description = "Whitelist internal private network";
+        description = "Whitelist internal private and mesh networks";
         whitelist = {
-          reason = "Private network ${pii.hosts.homelab1.localIp}/24";
+          reason = "Private network ${pii.hosts.homelab1.localIp}/24 and mesh";
           cidr = [
             "${pii.hosts.homelab1.localIp}/24"
+            pii.networks.mesh.subnet
+            pii.networks.mesh.subnetV6
           ];
         };
       }
