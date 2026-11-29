@@ -70,6 +70,8 @@ in
     capSysAdmin = false; # No security wrapper; prevents capability leakage to bubblewrap/Steam/Proton
     settings = {
       capture = "kwin";
+      # WAR for https://github.com/SunshineStream/Sunshine/issues/6170
+      encoder = "vaapi";
       csrf_allowed_origins = "https://${config.infra.services.hostnames.sunshine},https://localhost:47990,https://127.0.0.1:47990";
     };
     applications = {
