@@ -36,13 +36,13 @@ hash = "sha256-fZIqRAytV6RMEduOcN3ILuIJAVpJob2DAb7LuaVVerI="
 
 [crowdsec-web-ui]
 repository = "ghcr.io/theduffman85/crowdsec-web-ui"
-tag = "2026.11.12"
-digest = "sha256:5bc8a0bdb6350101bce07f1db55df9784b27f6f2ff49cc1316bd67988628558e"
+tag = "2026.11.13"
+digest = "sha256:cc12b832fa42f34b686dec29b73ba5d4796eb9a5ef5ee199c6ebd47e5f7691c8"
 
 [dawarich]
-version = "1.14.4"
-hash = "sha256-QwDb8iAuoVG+Er9vfN8aGqcqjtWV/qGyr01PWy7HgBM="
-npmHash = "sha256-WXwDi3K9s77+d/1lEOmUKeOZkcvUEsh8YnPztaqKHjk="
+version = "1.24.0"
+hash = "sha256-b906XfhCV563gOaUuGn31NaaLkY7MaOoHKC4Kf+b4n8="
+npmHash = "sha256-6UEB+hAHELI5c3Yqq1P/qCyw9Lv8QBGNX+PCnOBm7A8="
 
 [decypharr]
 repository = "docker.io/cy01/blackhole"
@@ -78,7 +78,7 @@ digest = "sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c2
 [immich.valkey]
 repository = "docker.io/valkey/valkey"
 tag = "9"
-digest = "sha256:1c2b25b09f354c66fe994733acdf12fcfd4bdf6f3bd92b88a93a70378d884056"
+digest = "sha256:169567d6288e5f08aa141847c0c3e0864a32e727682ca6f052a20567c7103ef8"
 
 [koalasync]
 repository = "ghcr.io/shik3i/koalasync"
@@ -112,20 +112,14 @@ repository = "ghcr.io/dictionarry-hub/profilarr"
 tag = "2.3.1"
 digest = "sha256:352e42dec74ecfd68d13bb198fbc6d9346e3a8c55003026e1814e59319a2176d"
 
-[prowlarr-orionoid]
-repository = "docker.io/jamtur01/prowlarr-orionoid"
-tag = "1.2.0"
-digest = "sha256:a82627dc2682d8d910e2e750405b6dd564a6012b8559f664effaea922e60762d"
-
-
 [redlib]
-version = "0.36.0-unstable-2026-11-24"
+version = "0.36.0-unstable-2026-11-26"
 cargoHash = "sha256-Zkgk7kPWQNPHPaV9NkxLRR0cKbeDJ8eJRcuCH2dsIh0="
 
 [redlib.src]
 repository = "github:Nachtalb/redlib"
-rev = "d0c6c834994f7061297e4c70f852df3780a2f301"
-hash = "sha256-xP3h6TXfoKzGM3aJHG3O53OF/TrHva/fIjrwSpkVftw="
+rev = "253c2ac7ab29b50920d0632cfff182c9ff117806"
+hash = "sha256-li6HumdkCAPZFZjzowLlTYnwVQkblgEOkkQ1suUR5zI="
 
 [redlib.oldsrc]
 repository = "github:polak14/redlib"
@@ -148,8 +142,8 @@ digest = "sha256:b6e8b69600c7b7c136f0cce129d92ca122a68e869ef4a52d971d8b50aa6dacc
 
 [shoko]
 repository = "ghcr.io/shokoanime/server"
-tag = "v5.3.3"
-digest = "sha256:b841f8249c9edfba102e4072e2b2a3eae4179e5dd553f29e11b9898a44f1e836"
+tag = "v6.0.0"
+digest = "sha256:7d51889dd7f70dc5deeeab58c3deb6d498ab5b9b8dbec9bbe661c49d06e98c9b"
 
 [shitter.app]
 repository = "docker.io/mv12star/shitter"
@@ -159,7 +153,7 @@ digest = "sha256:2c4dea33ac00d73c41c7f56f0c70255f9e7f5cce1df44a4a85f8b272f0b690c
 [shitter.valkey]
 repository = "docker.io/valkey/valkey"
 tag = "9"
-digest = "sha256:1c2b25b09f354c66fe994733acdf12fcfd4bdf6f3bd92b88a93a70378d884056"
+digest = "sha256:169567d6288e5f08aa141847c0c3e0864a32e727682ca6f052a20567c7103ef8"
 
 [tweakio]
 repository = "docker.io/varthe/tweakio"
@@ -182,25 +176,25 @@ tag = "v1.5.0"
 digest = "sha256:7d6a3c8f91470a23ef380320609ee6e69ac68d20bc804f3a1c6065fb56cfa34e"
 
 [windmill]
-version = "1.884.0"
+version = "1.889.1"
 
 [windmill.server]
 repository = "ghcr.io/windmill-labs/windmill"
-digest = "sha256:f8f8babbf882ab9da64e5763e9dd94a9ec6d78f19ef6bcf63b17487413d324d7"
+digest = "sha256:adb03a5fcbfbc83c6feeb735417c9ae4c6b50260114358f95236ea4ba2058ed6"
 
 [windmill.extra]
 repository = "ghcr.io/windmill-labs/windmill-extra"
-digest = "sha256:04263bad5f6c76864df884b31c9a538073f6364183d8e0178ba663d29965802c"
+digest = "sha256:bcffe4b89bbc30dfba6c03b807281c07df52f6dd77f58faef054d6b069cdddc0"
 
 [windmill.postgres]
 repository = "docker.io/library/postgres"
 tag = "18"
-digest = "sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b"
+digest = "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
 
 [yopass.app]
 repository = "docker.io/jhaals/yopass"
-tag = "16.2.0"
-digest = "sha256:6e245cd019198164117a77a01b8c5e0437b639e261fa6cacd0c54d5ea732cd53"
+tag = "16.3.0"
+digest = "sha256:6f0fb5beda3e08108c736139144bae73e7cce39f7d448af14047269194eeacdd"
 
 [yopass.memcached]
 repository = "docker.io/library/memcached"
