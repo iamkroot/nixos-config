@@ -22,10 +22,15 @@ let
 
     # Set refresh rate and resolution on the virtual display to match client request
     ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor "output.Virtual-1.mode.''${WIDTH}x''${HEIGHT}@''${FPS}" 2>/dev/null || true
+    # Make virtual display the primary so that apps launch on it
+    # Can consider switching to KWin rules if this proves too broad
+    ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor "output.Virtual-1.priority.1" 2>/dev/null || true
+    ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor "output.HDMI-A-1.priority.2" 2>/dev/null || true
   '';
 
   sunshineVirtualStop = pkgs.writeShellScriptBin "sunshine-virtual-stop" ''
-    true
+    ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor "output.HDMI-A-1.priority.1" 2>/dev/null || true
+    ${pkgs.kdePackages.libkscreen}/bin/kscreen-doctor "output.Virtual-1.priority.2" 2>/dev/null || true
   '';
 
   steamGamepadUI = pkgs.writeShellScriptBin "steam-gamepadui" ''
@@ -72,6 +77,7 @@ in
       capture = "kwin";
       # WAR for https://github.com/SunshineStream/Sunshine/issues/6170
       encoder = "vaapi";
+      output_name = "Virtual-1";
       csrf_allowed_origins = "https://${config.infra.services.hostnames.sunshine},https://localhost:47990,https://127.0.0.1:47990";
     };
     applications = {
