@@ -21,8 +21,8 @@ digest = "sha256:99dd85a8fb1005b01da30f77590c838aab9f42701b5703ba1ebede2163e4732
 
 [argus]
 repository = "ghcr.io/release-argus/argus"
-tag = "0.40.1"
-digest = "sha256:818ec67afdf1d4e58daa7c7904d81ed52478bbd590b6d6accdbc210cd19624c5"
+tag = "0.40.2"
+digest = "sha256:193bd5c4f80ef8ddddc31b126137b5243c791882029c58504717c9a2e0e2b423"
 
 [byparr]
 repository = "ghcr.io/thephaseless/byparr"
@@ -36,8 +36,8 @@ hash = "sha256-fZIqRAytV6RMEduOcN3ILuIJAVpJob2DAb7LuaVVerI="
 
 [crowdsec-web-ui]
 repository = "ghcr.io/theduffman85/crowdsec-web-ui"
-tag = "2026.11.13"
-digest = "sha256:cc12b832fa42f34b686dec29b73ba5d4796eb9a5ef5ee199c6ebd47e5f7691c8"
+tag = "2026.12.1"
+digest = "sha256:bcbbd25222c58ad11768c18c0f5b6da139ef60066916e5af243e983984d39436"
 
 [dawarich]
 version = "1.24.0"
@@ -138,7 +138,7 @@ hash = "sha256-edW7R/bs/rHLjGAmYPgN0tNiU64PqBJq/2K7ABnE/nw="
 [rsstt]
 repository = "docker.io/rongronggg9/rss-to-telegram"
 tag = "dev"
-digest = "sha256:b6e8b69600c7b7c136f0cce129d92ca122a68e869ef4a52d971d8b50aa6dacc9"
+digest = "sha256:9792b92c4b20f5bbfd6bd9f877867d234b3a734154fe7383e164f5fa87670dda"
 
 [shoko]
 repository = "ghcr.io/shokoanime/server"
@@ -167,8 +167,8 @@ digest = "sha256:1f7faeb0227ad5edb5711f7058bfce807ea65e5f92234af0778e4db140f6eb4
 
 [wallos]
 repository = "docker.io/bellamy/wallos"
-tag = "5.11.3"
-digest = "sha256:84c3b218e144a1292b2be6ad2f0b9d620277e860d307c3cfa5aff3ee629aae17"
+tag = "5.13.0"
+digest = "sha256:b2d5a5490433c0c6874288c062d684381fafd204d3289b315d8c2a689cfbbcc7"
 
 [whoami]
 repository = "docker.io/containous/whoami"
@@ -176,15 +176,15 @@ tag = "v1.5.0"
 digest = "sha256:7d6a3c8f91470a23ef380320609ee6e69ac68d20bc804f3a1c6065fb56cfa34e"
 
 [windmill]
-version = "1.889.1"
+version = "1.895.0"
 
 [windmill.server]
 repository = "ghcr.io/windmill-labs/windmill"
-digest = "sha256:adb03a5fcbfbc83c6feeb735417c9ae4c6b50260114358f95236ea4ba2058ed6"
+digest = "sha256:17c4387deec260a358bd1b8ef954f2d8f78d39cd0f5ef39181aa58f221e3aedd"
 
 [windmill.extra]
 repository = "ghcr.io/windmill-labs/windmill-extra"
-digest = "sha256:bcffe4b89bbc30dfba6c03b807281c07df52f6dd77f58faef054d6b069cdddc0"
+digest = "sha256:976100fc0c9c5f36a911f75af9257f4640fe4340605acb79f3e5d106cf0a9a0d"
 
 [windmill.postgres]
 repository = "docker.io/library/postgres"
