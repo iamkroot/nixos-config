@@ -9,7 +9,11 @@
 }:
 let
   cfg = config.infra.dns.adguard;
-  isLocal = cfg.location == "local" || cfg.location == "homelab1" || cfg.location == hostKey;
+  isLocal =
+    hostKey == "cloud1"
+    || cfg.location == "local"
+    || cfg.location == "homelab1"
+    || cfg.location == hostKey;
   targetHost = pii.${cfg.location}.localIp;
 
   caddyConfig =
