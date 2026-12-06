@@ -25,17 +25,11 @@ in
 
   networking.hostName = "${hostPII.name}";
 
-  networking.nameservers = [
-    "1.1.1.1"
-    "8.8.8.8"
-  ];
-
   services.resolved = {
     enable = true;
     # VPS doesn't like EDNS
     settings.Resolve = {
       DNSSEC = "false";
-      Domains = [ "~." ];
     };
   };
 
