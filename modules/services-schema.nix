@@ -16,7 +16,7 @@ in
             };
             meshOnly = lib.mkOption {
               type = t.bool;
-              default = false;
+              default = true;
               description = "If true, service is restricted to LAN and Tailscale mesh, and rewrites are generated for mesh clients.";
             };
             port = lib.mkOption {

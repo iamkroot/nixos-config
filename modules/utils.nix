@@ -36,7 +36,7 @@ rec {
       port = config.infra.services.ports."${portKey}";
       userExtraConfig = extraHostConfig.extraConfig or null;
       meshNet = pii.networks.mesh;
-      meshOnly = services.${name}.meshOnly or false;
+      meshOnly = services.${name}.meshOnly or true;
       meshSnippet = ''
         @denied not remote_ip ${meshNet.subnet} ${meshNet.subnetV6} 127.0.0.1 ::1 private_ranges
         abort @denied
