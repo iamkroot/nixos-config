@@ -187,6 +187,7 @@ in
         source = "zroot";
         target = "${primary_pool.name}/backup-homelab";
         recursive = true;
+        recvOptions = "u o canmount=noauto";
         extraArgs = [
           "--sendoptions=w"
           "--no-sync-snap"
@@ -198,6 +199,7 @@ in
         source = ssd2.name;
         target = "${primary_pool.name}/backup-${ssd2.name}";
         recursive = true;
+        recvOptions = "u o canmount=noauto";
         extraArgs = [
           "--sendoptions=w"
           "--no-sync-snap"
