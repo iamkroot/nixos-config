@@ -41,6 +41,7 @@
       KOITO_DEFAULT_USERNAME = pii.primaryUser;
       KOITO_CONFIG_DIR = "/var/lib/koito";
       KOITO_FETCH_IMAGES_DURING_IMPORT = "true";
+      KOITO_ARTIST_SEPARATORS_REGEX = "\\s*([,·/;]|ft[.])\\s";
     };
     environmentFile = config.vaultix.templates."koito.env".path;
   };
