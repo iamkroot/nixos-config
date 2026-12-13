@@ -21,8 +21,8 @@ digest = "sha256:99dd85a8fb1005b01da30f77590c838aab9f42701b5703ba1ebede2163e4732
 
 [argus]
 repository = "ghcr.io/release-argus/argus"
-tag = "0.41.2"
-digest = "sha256:c74abf6ab23c06613532340df5015ae78ceaf905cdb26b2038d13af64bbbac92"
+tag = "0.42.0"
+digest = "sha256:38fe8f7ae3ae7a8226e46fdd17955f81684ab5aa4075ccdce425ee51fe080d1d"
 
 [byparr]
 repository = "ghcr.io/thephaseless/byparr"
@@ -36,8 +36,8 @@ hash = "sha256-yqUEx19wGRttrliruoy9gs6B2zrPFu8ODRwjRJ7+g70="
 
 [crowdsec-web-ui]
 repository = "ghcr.io/theduffman85/crowdsec-web-ui"
-tag = "2026.12.3"
-digest = "sha256:79161fa74572a4ae17c866637c53a6d93b72a533be56cfe4905a8fa7a9f125d2"
+tag = "2026.12.5"
+digest = "sha256:1a851e1601d153ae8cb0f3e5c1d4c0fc91769c50fe284db5bbd8bc8ab1ecdb43"
 
 [dawarich]
 version = "1.24.0"
@@ -51,8 +51,8 @@ digest = "sha256:1fb75ea43e4f47b3f8c387178e880d79b1d73c7aab4ba6f7e1f4fa484711e45
 
 [homeassistant]
 repository = "ghcr.io/home-assistant/home-assistant"
-tag = "2026.12.1"
-digest = "sha256:fabc5f84d03dec802ed41cf744f6b66440d5b02a93ab5760d30e6b18d0abd630"
+tag = "2026.12.2"
+digest = "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d"
 
 [homeassistant-smartrent.src]
 repository = "github:vincent861223/homeassistant-smartrent"
@@ -86,21 +86,21 @@ tag = "v3.5.0"
 digest = "sha256:451412201abab467a48bc566357906741bd433527fee6e1eea7c1391446218e3"
 
 [mindwtr]
-version = "1.3.9"
+version = "1.4.0"
 
 [mindwtr.cloud]
 repository = "ghcr.io/dongdongbh/mindwtr-cloud"
-digest = "sha256:9bd240a1da46f18e38ca93fe105faad7d79667d1bf12a156250a92700a28aede"
+digest = "sha256:ff23be4466b4a2b1f2e488f70e0c39a454ee9e60414798e5e7040ece2cb3ad33"
 
 [mindwtr.web]
 repository = "ghcr.io/dongdongbh/mindwtr-app"
-digest = "sha256:91eb0e968593e898bbeae02e86879b76bc56b93f1bb03a5fa7a27e18c2db54cf"
-hash = "sha256-JPZKq2XUUNjKOcSs03iaZvp41eutxt2X6lJsrm/zQnc="
+digest = "sha256:110da0379610e927b944804212f6361992d5f0bd24da30c24693263e2ebf08bb"
+hash = "sha256-2yqZc+ubdRWn3lipe4Xhpol0YetxBXAy0pf5n1iMOkg="
 
 [onstar2mqtt]
 repository = "ghcr.io/bigthundersr/onstar2mqtt"
-tag = "2.12.0"
-digest = "sha256:9dbb6f1bfb6fd93fa974ff97b6b083aba4f6a8bfb7c135f9b0ed9b59157ea0ef"
+tag = "2.13.0"
+digest = "sha256:e385fabd7b5ebcea43c923544186313373c935de74c69295fe104f7ff8b37274"
 
 [pot-provider]
 repository = "docker.io/brainicism/bgutil-ytdlp-pot-provider"
@@ -113,13 +113,13 @@ tag = "2.3.1"
 digest = "sha256:352e42dec74ecfd68d13bb198fbc6d9346e3a8c55003026e1814e59319a2176d"
 
 [redlib]
-version = "0.36.0-unstable-2026-12-09"
-cargoHash = "sha256-TymkwN2Ufh+6rm7iKXqhJxAbW51LpnqRIKNoewUs9yc="
+version = "0.36.0-unstable-2026-12-10"
+cargoHash = "sha256-nDGwXOIb7JjnV9mvghUoh6qe/3OSiBKL+S1iUASNf90="
 
 [redlib.src]
 repository = "github:Nachtalb/redlib"
-rev = "f2c20b5697f0d0198aa20fea409ced349b13bd8b"
-hash = "sha256-EYADYD34WlWOOqC/od+ofDYnm2N9ZWpTBBqGzcgDW8E="
+rev = "e3deb34d39408d7548c212423a2c71812824f759"
+hash = "sha256-k0Bl44D0m+sXaFYTrIHDtWgLnN8KnzngUPb37Ol8SC8="
 
 [redlib.oldsrc]
 repository = "github:polak14/redlib"
@@ -148,7 +148,7 @@ digest = "sha256:bbecc1a8e5257469accd1577268ed250260fedac7b209292a23ee780f49e39f
 [shitter.app]
 repository = "docker.io/mv12star/shitter"
 tag = "latest"
-digest = "sha256:6ce3916aa17349112086b13a898b9b48b2dc8580663f522642e4ffe5826d5dd8"
+digest = "sha256:adf1a86eed9eb9efbeb771af76139a118f8d777d0d8190ecbfb4ea9f1a6b6d5b"
 
 [shitter.valkey]
 repository = "docker.io/valkey/valkey"
@@ -176,15 +176,15 @@ tag = "v1.5.0"
 digest = "sha256:7d6a3c8f91470a23ef380320609ee6e69ac68d20bc804f3a1c6065fb56cfa34e"
 
 [windmill]
-version = "1.905.0"
+version = "1.908.1"
 
 [windmill.server]
 repository = "ghcr.io/windmill-labs/windmill"
-digest = "sha256:db90464884673fbd7cd14fe3d648cf0394bbbaa84502956aa311112a0ff3b5ae"
+digest = "sha256:d0f8d6dfaae5c8bddbc693c6b71823dd590d5be10d921bc287539c04e0c3807c"
 
 [windmill.extra]
 repository = "ghcr.io/windmill-labs/windmill-extra"
-digest = "sha256:6dd43770de898bada04b0964f29c8a1f01602ad3b4b83b6f577e1216f10e35cc"
+digest = "sha256:18bda067fde6378d90647cd0abf58c483b11c94b223d4700acdf29b47973ab4e"
 
 [windmill.postgres]
 repository = "docker.io/library/postgres"

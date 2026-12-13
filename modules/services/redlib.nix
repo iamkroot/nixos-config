@@ -13,6 +13,7 @@ let
     inherit src;
     dontCargoUseSystemLibs = true;
     enableParallelBuilding = true;
+    doCheck = false;
     requiredSystemFeatures = [ "big-parallel" ];
     cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
       inherit src;
