@@ -38,14 +38,15 @@ COUNT=$(echo "$HOSTS_ENTRIES" | wc -l)
 # 2. MESH clients get direct Tailscale IP (100.x.y.z) for all homelab services
 # 3. Cloud mesh-only services get unconditional rewrites (since they have no LAN IP)
 # 4. Wildcard fallback for *.host so unpushed subdomains don't leak to public DNS
-#    and poison systemd-resolved's cache with the public IP for homelab
+#    and poison systemd-resolved's cache with the public IP for homelab.
+#    Specific rules carry `important` so they override the wildcard instead of merging.
 ADGUARD_JSON=$(echo "$DATA" | jq -c --argjson pii "$PII" '
   .domain as $d |
   {
     rules: (
-      [.homelab[] | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),client=LAN"]
-      + [.homelab[] | select(.meshIp != null) | "||\(.subdomain).\($d)^$dnsrewrite=\(.meshIp),client=MESH"]
-      + [.mesh[] | select(.isCloud) | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip)"]
+      [.homelab[] | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),client=LAN,important"]
+      + [.homelab[] | select(.meshIp != null) | "||\(.subdomain).\($d)^$dnsrewrite=\(.meshIp),client=MESH,important"]
+      + [.mesh[] | select(.isCloud) | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),important"]
       + ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.localIp),client=LAN"]
       + (if ($pii.hosts.homelab1.tailscaleIp // null) != null then
           ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.tailscaleIp),client=MESH"]
