@@ -37,13 +37,19 @@ COUNT=$(echo "$HOSTS_ENTRIES" | wc -l)
 # 1. LAN clients get local IP (192.168.1.x)
 # 2. MESH clients get direct Tailscale IP (100.x.y.z) for all homelab services
 # 3. Cloud mesh-only services get unconditional rewrites (since they have no LAN IP)
-ADGUARD_JSON=$(echo "$DATA" | jq -c '
+# 4. Wildcard fallback for *.host so unpushed subdomains don't leak to public DNS
+#    and poison systemd-resolved's cache with the public IP for homelab
+ADGUARD_JSON=$(echo "$DATA" | jq -c --argjson pii "$PII" '
   .domain as $d |
   {
     rules: (
       [.homelab[] | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),client=LAN"]
       + [.homelab[] | select(.meshIp != null) | "||\(.subdomain).\($d)^$dnsrewrite=\(.meshIp),client=MESH"]
       + [.mesh[] | select(.isCloud) | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip)"]
+      + ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.localIp),client=LAN"]
+      + (if ($pii.hosts.homelab1.tailscaleIp // null) != null then
+          ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.tailscaleIp),client=MESH"]
+        else [] end)
     )
   }
 ')
