@@ -21,8 +21,8 @@ digest = "sha256:99dd85a8fb1005b01da30f77590c838aab9f42701b5703ba1ebede2163e4732
 
 [argus]
 repository = "ghcr.io/release-argus/argus"
-tag = "0.42.0"
-digest = "sha256:38fe8f7ae3ae7a8226e46fdd17955f81684ab5aa4075ccdce425ee51fe080d1d"
+tag = "0.43.3"
+digest = "sha256:b0ac55e25c59497b51717550b092c5c44df8097de9badf0f5c916bcc14cfe690"
 
 [byparr]
 repository = "ghcr.io/thephaseless/byparr"
@@ -36,8 +36,8 @@ hash = "sha256-yqUEx19wGRttrliruoy9gs6B2zrPFu8ODRwjRJ7+g70="
 
 [crowdsec-web-ui]
 repository = "ghcr.io/theduffman85/crowdsec-web-ui"
-tag = "2026.12.5"
-digest = "sha256:1a851e1601d153ae8cb0f3e5c1d4c0fc91769c50fe284db5bbd8bc8ab1ecdb43"
+tag = "2026.12.8"
+digest = "sha256:d122b02ec95b0c6c82b1c98b8d71a32d33749acbccd89f33c101af245fd60b8b"
 
 [dawarich]
 version = "1.24.0"
@@ -167,8 +167,8 @@ digest = "sha256:21fe3a3be3f500764ab7705609ad045e147845726423e896a90f7ba4ca179b7
 
 [wallos]
 repository = "docker.io/bellamy/wallos"
-tag = "6.1.0"
-digest = "sha256:f8094cd32183a16d0578e1312bc7af3226e47f253430bf048ce4d43976389617"
+tag = "6.2.0"
+digest = "sha256:2bafb54e0068af7a7841a4d88769c485ae6d155c4b7fcfcf3f1086dfb6621842"
 
 [whoami]
 repository = "docker.io/containous/whoami"
@@ -176,15 +176,15 @@ tag = "v1.5.0"
 digest = "sha256:7d6a3c8f91470a23ef380320609ee6e69ac68d20bc804f3a1c6065fb56cfa34e"
 
 [windmill]
-version = "1.908.1"
+version = "1.910.0"
 
 [windmill.server]
 repository = "ghcr.io/windmill-labs/windmill"
-digest = "sha256:d0f8d6dfaae5c8bddbc693c6b71823dd590d5be10d921bc287539c04e0c3807c"
+digest = "sha256:67064a72431ebfc92d1f4d7e08e042843a82a4ce967564b861ede16c41534aed"
 
 [windmill.extra]
 repository = "ghcr.io/windmill-labs/windmill-extra"
-digest = "sha256:18bda067fde6378d90647cd0abf58c483b11c94b223d4700acdf29b47973ab4e"
+digest = "sha256:9c9a52f6587d09cc0468edf684666072148183a578d7176657fcd1a788576085"
 
 [windmill.postgres]
 repository = "docker.io/library/postgres"
