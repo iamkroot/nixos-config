@@ -39,17 +39,20 @@ COUNT=$(echo "$HOSTS_ENTRIES" | wc -l)
 # 3. Cloud mesh-only services get unconditional rewrites (since they have no LAN IP)
 # 4. Wildcard fallback for *.host so unpushed subdomains don't leak to public DNS
 #    and poison systemd-resolved's cache with the public IP for homelab.
-#    Specific rules carry `important` so they override the wildcard instead of merging.
+#    AdGuard Home merges all matching $dnsrewrite rules (even with `important`),
+#    so wildcard rules must exclude all explicitly rewritten subdomains via `denyallow`.
 ADGUARD_JSON=$(echo "$DATA" | jq -c --argjson pii "$PII" '
   .domain as $d |
+  ([.homelab[] | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $lanExclude |
+  ([.homelab[] | select(.meshIp != null) | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $meshExclude |
   {
     rules: (
       [.homelab[] | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),client=LAN,important"]
       + [.homelab[] | select(.meshIp != null) | "||\(.subdomain).\($d)^$dnsrewrite=\(.meshIp),client=MESH,important"]
       + [.mesh[] | select(.isCloud) | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),important"]
-      + ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.localIp),client=LAN"]
+      + ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.localIp),client=LAN" + (if $lanExclude != "" then ",denyallow=\($lanExclude)" else "" end)]
       + (if ($pii.hosts.homelab1.tailscaleIp // null) != null then
-          ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.tailscaleIp),client=MESH"]
+          ["||*.\($d)^$dnsrewrite=\($pii.hosts.homelab1.tailscaleIp),client=MESH" + (if $meshExclude != "" then ",denyallow=\($meshExclude)" else "" end)]
         else [] end)
     )
   }
@@ -65,6 +68,8 @@ if [ "$DRY_RUN" -eq 1 ]; then
 fi
 
 echo "Pushing $COUNT dnsmasq entries to $ROUTER via /etc/kroot.hosts..."
+
+ssh "$ROUTER" 'cat > /tmp/kroot.adguard.json' <<< "$ADGUARD_JSON"
 
 ssh "$ROUTER" "
   cat > /tmp/kroot.hosts.new
@@ -106,9 +111,12 @@ ssh "$ROUTER" "
 
     # Push rewrite rules and flush cache
     curl -sf -X POST -H 'Content-Type: application/json' http://127.0.0.1:3000/control/filtering/set_rules \
-      -d '$ADGUARD_JSON' >/dev/null
+      -d @/tmp/kroot.adguard.json >/dev/null
+    rm -f /tmp/kroot.adguard.json
     curl -sf -X POST http://127.0.0.1:3000/control/cache_clear >/dev/null
     echo 'AdGuard Home split-DNS sync complete.'
+  else
+    rm -f /tmp/kroot.adguard.json
   fi
 " <<< "$HOSTS_ENTRIES"
 
