@@ -130,6 +130,7 @@ in
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
+    _7zip-zstd-rar
     aria2
     bat
     btop
