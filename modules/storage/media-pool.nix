@@ -64,7 +64,16 @@ in
   ) pools;
 
   systemd.services = lib.mkMerge (
-    (map (p: {
+    [
+      {
+        # Don't run "zfs mount -a" during a live switch
+        zfs-mount = {
+          restartIfChanged = false;
+          stopIfChanged = false;
+        };
+      }
+    ]
+    ++ (map (p: {
       "zfs-import-${p.name}" = {
         serviceConfig = {
           ExecStop = "-${pkgs.zfs}/bin/zpool export ${p.name}";
