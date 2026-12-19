@@ -58,12 +58,33 @@ let
       ip = h.tailscaleIp;
     }) (lib.filter (h: (h ? tailscaleIp) && (h ? publicIp)) (lib.attrValues pii.hosts)));
 
+  meshHomelabEntries = lib.filter (e: e.meshIp != null) homelabEntries;
+  homelabSubdomains = map (e: "${e.subdomain}.${domain}") homelabEntries;
+  cloudMeshSubdomains = map (e: "${e.subdomain}.${domain}") cloudMeshEntries;
+  meshHomelabSubdomains = map (e: "${e.subdomain}.${domain}") meshHomelabEntries;
+  lanExclude = lib.concatStringsSep "|" (
+    lib.sort builtins.lessThan (lib.unique (homelabSubdomains ++ cloudMeshSubdomains))
+  );
+  meshExclude = lib.concatStringsSep "|" (
+    lib.sort builtins.lessThan (lib.unique (meshHomelabSubdomains ++ cloudMeshSubdomains))
+  );
+
   splitDnsRules =
-    (map (e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.ip},client=LAN") homelabEntries)
-    ++ (map (e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.meshIp},client=MESH") (
-      lib.filter (e: e.meshIp != null) homelabEntries
-    ))
-    ++ (map (e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.ip}") cloudMeshEntries);
+    (map (e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.ip},client=LAN,important") homelabEntries)
+    ++ (map (
+      e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.meshIp},client=MESH,important"
+    ) meshHomelabEntries)
+    ++ (map (e: "||${e.subdomain}.${domain}^$dnsrewrite=${e.ip},important") cloudMeshEntries)
+    ++ [
+      (
+        "||*.${domain}^$dnsrewrite=${pii.hosts.homelab1.localIp},client=LAN"
+        + lib.optionalString (lanExclude != "") ",denyallow=${lanExclude}"
+      )
+    ]
+    ++ lib.optional ((pii.hosts.homelab1.tailscaleIp or null) != null) (
+      "||*.${domain}^$dnsrewrite=${pii.hosts.homelab1.tailscaleIp},client=MESH"
+      + lib.optionalString (meshExclude != "") ",denyallow=${meshExclude}"
+    );
 
   caddyConfig =
     (myUtils.mkCaddyModule serviceName {
