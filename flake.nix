@@ -34,6 +34,11 @@
       url = "github:iamkroot/chatlume";
       flake = false;
     };
+
+    searchix = {
+      url = "git+https://codeberg.org/alinnow/searchix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -108,6 +113,7 @@
           modules = [
             disko.nixosModules.disko
             disko-zfs.nixosModules.default
+            inputs.searchix.nixosModules.web
             vaultix.nixosModules.default
             ./hosts/homelab1/configuration.nix
             home-manager.nixosModules.home-manager
