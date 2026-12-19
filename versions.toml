@@ -16,13 +16,13 @@
 
 [account-center]
 repository = "ghcr.io/icikowski/account-center"
-tag = "v1.12.0"
-digest = "sha256:99dd85a8fb1005b01da30f77590c838aab9f42701b5703ba1ebede2163e47321"
+tag = "v1.12.1"
+digest = "sha256:87061d1b1b079bc32052acca5b550b9f2391c627f4ced6794bc950ba4168b78d"
 
 [argus]
 repository = "ghcr.io/release-argus/argus"
-tag = "0.43.3"
-digest = "sha256:b0ac55e25c59497b51717550b092c5c44df8097de9badf0f5c916bcc14cfe690"
+tag = "0.43.5"
+digest = "sha256:f567c867ac6fd4e6b20aeb841596bbe969fc6084e7f2da949aab2dac02351a17"
 
 [byparr]
 repository = "ghcr.io/thephaseless/byparr"
@@ -36,8 +36,8 @@ hash = "sha256-yqUEx19wGRttrliruoy9gs6B2zrPFu8ODRwjRJ7+g70="
 
 [crowdsec-web-ui]
 repository = "ghcr.io/theduffman85/crowdsec-web-ui"
-tag = "2026.12.8"
-digest = "sha256:d122b02ec95b0c6c82b1c98b8d71a32d33749acbccd89f33c101af245fd60b8b"
+tag = "2026.12.11"
+digest = "sha256:bb3ef50904a113e350a9b918fecf355300f082309a848625ba55cd9c10377260"
 
 [dawarich]
 version = "1.24.0"
@@ -60,6 +60,7 @@ rev = "e53d9d41c875f5a5ff266e62f2026bd560950eb9"
 hash = "sha256-E7hUKAftpLU9YkyyPYPX3t256xBQ7KCbsQrddDp+u14="
 
 [immich]
+# Will wait for a patch release before updating to v4
 tag = "v3.4.2"
 
 [immich.server]
@@ -176,27 +177,27 @@ tag = "v1.5.0"
 digest = "sha256:7d6a3c8f91470a23ef380320609ee6e69ac68d20bc804f3a1c6065fb56cfa34e"
 
 [windmill]
-version = "1.910.0"
+version = "1.917.0"
 
 [windmill.server]
 repository = "ghcr.io/windmill-labs/windmill"
-digest = "sha256:67064a72431ebfc92d1f4d7e08e042843a82a4ce967564b861ede16c41534aed"
+digest = "sha256:07211237b3d7e8d2f8e594d7af1571a09deb1615c602a22520de69304e1fff0e"
 
 [windmill.extra]
 repository = "ghcr.io/windmill-labs/windmill-extra"
-digest = "sha256:9c9a52f6587d09cc0468edf684666072148183a578d7176657fcd1a788576085"
+digest = "sha256:cde63eb34da0702a60e2669389b0448941e5f69db4bd027187f7f62d0648534c"
 
 [windmill.postgres]
 repository = "docker.io/library/postgres"
 tag = "18"
-digest = "sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328"
+digest = "sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579"
 
 [yopass.app]
 repository = "docker.io/jhaals/yopass"
-tag = "17.0.0"
-digest = "sha256:fdcd796d6a5ff89b8d131e5075d044fa94fcdf3386580dc8642bdf0195dfcf11"
+tag = "17.1.0"
+digest = "sha256:12cd15c90a2294ab831712ee92e998f74cb9b8b52e0feb521762ee93972500f2"
 
 [yopass.memcached]
 repository = "docker.io/library/memcached"
 tag = "alpine"
-digest = "sha256:9924dbe5afe16c70bec5e61ff080891a2d7717c4b8ff0326982d0c3639dfd673"
+digest = "sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32"
