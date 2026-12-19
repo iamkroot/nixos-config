@@ -191,13 +191,3 @@ digest = "sha256:cde63eb34da0702a60e2669389b0448941e5f69db4bd027187f7f62d0648534
 repository = "docker.io/library/postgres"
 tag = "18"
 digest = "sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579"
-
-[yopass.app]
-repository = "docker.io/jhaals/yopass"
-tag = "17.1.0"
-digest = "sha256:12cd15c90a2294ab831712ee92e998f74cb9b8b52e0feb521762ee93972500f2"
-
-[yopass.memcached]
-repository = "docker.io/library/memcached"
-tag = "alpine"
-digest = "sha256:6cddaa7796e9322de7ca2778b48ed7878c51b6514acaa68773f3282a75c76f32"
