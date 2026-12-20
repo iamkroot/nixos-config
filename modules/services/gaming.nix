@@ -68,6 +68,8 @@ in
 
   programs.gamemode.enable = true;
 
+  home-manager.users."${user}".imports = [ ../ludusavi.nix ];
+
   services.sunshine = {
     enable = true;
     autoStart = true;
@@ -151,9 +153,11 @@ in
   networking.firewall.allowedUDPPorts = [ 5353 ]; # Open mDNS UDP port for local discovery
 
   environment.systemPackages = with pkgs; [
+    (pkgs.callPackage ../../pkgs/ascendara { })
     libva-utils
     vulkan-tools
     mangohud
+    umu-launcher
     kdePackages.krfb
     kdePackages.libkscreen
     procps

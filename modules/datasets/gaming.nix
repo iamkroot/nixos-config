@@ -154,4 +154,112 @@ in
       "kopia:backup" = "false";
     };
   };
+
+  # Ascendara Launcher Data (settings, logs, save recovery points)
+  "gaming/ascendara" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.ascendara";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "true";
+      "syncoid:sync" = "true";
+    };
+  };
+
+  "gaming/ascendara/compatdata" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.ascendara/compatdata";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  "gaming/ascendara/runners" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.ascendara/runners";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "1M";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  "gaming/ascendara/tools" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.ascendara/tools";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "1M";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  "gaming/ascendara/languages" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.ascendara/languages";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  # Ascendara Electron User Data (settings, plugins, saves, recovery points)
+  "gaming/ascendara/config" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.config/ascendara";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "16K";
+      "sanoid:autosnap" = "true";
+      "syncoid:sync" = "true";
+    };
+  };
+
+  "gaming/ascendara/config/cache" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.config/ascendara/Cache";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  "gaming/ascendara/config/localindex" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.config/ascendara/localindex";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
+
+  "gaming/ascendara/config/ludusavi-cloud-config" = {
+    type = "zfs_fs";
+    mountpoint = "/home/${user}/.config/ascendara/ludusavi-cloud-config";
+    options = {
+      mountpoint = "legacy";
+      recordsize = "128K";
+      "sanoid:autosnap" = "false";
+      "syncoid:sync" = "no";
+      "kopia:backup" = "false";
+    };
+  };
 }
