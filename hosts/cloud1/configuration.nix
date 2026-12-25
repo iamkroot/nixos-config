@@ -2,6 +2,7 @@
   config,
   pkgs,
   pii,
+  myUtils,
   modulesPath,
   ...
 }:
@@ -13,6 +14,20 @@ in
     "${modulesPath}/virtualisation/azure-image.nix"
     ../../modules/infra.nix
     ../../modules/services/caddy.nix
+  ];
+  nixpkgs.overlays = [
+    (final: prev: {
+      # Workaround for nixpkgs: waagent installs WALinuxAgent dist-info metadata, which fails pythonMetadataCheckPhase for pname "waagent"
+      waagent = myUtils.selfExpiringOverride {
+        pkgs = prev;
+        name = "waagent";
+        strictlyNewer = true;
+        minVersion = "2.16.0.2";
+        localPkg = prev.waagent.overrideAttrs (_old: {
+          dontCheckPythonMetadata = true;
+        });
+      };
+    })
   ];
   nixpkgs.hostPlatform = "x86_64-linux";
   virtualisation.diskSize = 12288;
