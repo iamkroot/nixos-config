@@ -2,9 +2,14 @@
   config,
   pii,
   myUtils,
+  nixpkgs,
   ...
 }:
 {
+  nixpkgs.config.permittedInsecurePackages = [
+    # it is meshOnly
+    "koito-0.3.2"
+  ];
   imports = [
     (myUtils.mkCaddyModule "koito" {
       authelia = true;
