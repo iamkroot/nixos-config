@@ -43,8 +43,8 @@ COUNT=$(echo "$HOSTS_ENTRIES" | wc -l)
 #    so wildcard rules must exclude all explicitly rewritten subdomains via `denyallow`.
 ADGUARD_JSON=$(echo "$DATA" | jq -c --argjson pii "$PII" '
   .domain as $d |
-  ([.homelab[] | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $lanExclude |
-  ([.homelab[] | select(.meshIp != null) | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $meshExclude |
+  ([.homelab[] | "\(.subdomain).\($d)"] + [.cloud[] | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $lanExclude |
+  ([.homelab[] | select(.meshIp != null) | "\(.subdomain).\($d)"] + [.cloud[] | "\(.subdomain).\($d)"] + [.mesh[] | select(.isCloud) | "\(.subdomain).\($d)"] | unique | join("|")) as $meshExclude |
   {
     rules: (
       [.homelab[] | "||\(.subdomain).\($d)^$dnsrewrite=\(.ip),client=LAN,important"]
